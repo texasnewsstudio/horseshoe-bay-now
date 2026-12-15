@@ -1415,8 +1415,21 @@ const valid=x=>x.title&&x.url&&clean(x)&&Number.isFinite(x.when)&&x.when<Date.no
  if(!picks[2])picks[2]=weather;
  picks.forEach((x,i)=>{
  const a=cards[i],h=a.querySelector('h2');
- a.style.display=x?'':'none';
- if(!x)return;
+ a.style.removeProperty('display');
+ if(!x){
+ const [label,title,summary,source,url]=[
+ ['CITY HALL','Horseshoe Bay city notices','Check city announcements, public meetings and utility updates.','City of Horseshoe Bay','https://www.horseshoe-bay-tx.gov/'],
+ ['HIGHLAND LAKES','Local news and business coverage','Browse the latest reporting from Marble Falls and the surrounding communities.','DailyTrib','https://www.dailytrib.com/'],
+ ['LOCAL WEATHER','Horseshoe Bay forecast','See current conditions and the seven-day forecast for Horseshoe Bay.','National Weather Service','https://forecast.weather.gov/MapClick.php?lat=30.544&lon=-98.373']
+ ][i];
+ a.querySelector('.hsb-rss-photo')?.remove();
+ a.querySelector('.tfn-label').textContent='▶ '+label;
+ h.textContent=title;
+ a.querySelector('p').textContent=summary;
+ a.querySelector('.tfn-read').textContent=source+' ›';
+ a.href=url;
+ return;
+ }
  a.querySelector('.tfn-label').textContent='▶ '+(x===weather?'LOCAL WEATHER':topics[1].test(x.title)?'BUSINESS & DEVELOPMENT':(x.title.match(local)?.[0]||'Local news').toUpperCase());
  h.textContent=x.title;
  a.querySelector('p').textContent=x.description||'';
